@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
+import { HeroStage, type HeroSlide } from "@/components/hero-stage";
 import heroCommercial from "@/assets/hero-commercial.jpg";
 import heroResidential from "@/assets/hero-residential.jpg";
 import heroMultifamily from "@/assets/hero-multifamily.jpg";
@@ -62,6 +63,117 @@ const CTAButton = ({ text = "Start Your Project Today", large = false }: { text?
   </Link>
 );
 
+/* ─── Hero (Hero工廠 H01 Flow Field) ─── */
+// sticky 90px header sits above the hero
+const HERO_H = "h-[max(480px,min(560px,calc(100svh-210px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-204px)))]";
+
+const HeroCopy = ({ eyebrow, title, body, main = false, primary = "Get a Free Consultation", secondary }: {
+  eyebrow: string;
+  title: React.ReactNode;
+  body: string;
+  main?: boolean;
+  primary?: string;
+  secondary?: { label: string; to: string };
+}) => {
+  const H = main ? "h1" : "h2";
+  return (
+    <div className="section-padding flex h-full w-full flex-col justify-center pb-10">
+      <div className="max-w-[680px]">
+        <p data-hero-in className="mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-[hsl(152,70%,52%)]">{eyebrow}</p>
+        <H data-hero-title className="mb-6 text-[clamp(32px,4.6vw,62px)] font-bold leading-[1.08] text-white text-balance">{title}</H>
+        <p data-hero-in className="mb-8 max-w-xl text-base md:text-lg leading-relaxed text-[hsl(0,0%,82%)]">{body}</p>
+        <div data-hero-in className="flex flex-wrap gap-3">
+          <CTAButton text={primary} />
+          {secondary ? (
+            <Link
+              to={secondary.to}
+              className="inline-flex items-center gap-2 rounded border-2 border-[hsl(0,0%,100%,0.4)] px-7 py-[14px] text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white max-sm:hidden"
+            >
+              {secondary.label}
+            </Link>
+          ) : (
+            <a
+              href="tel:6046182449"
+              className="inline-flex items-center gap-2 rounded border-2 border-[hsl(0,0%,100%,0.4)] px-7 py-[14px] text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white max-sm:hidden"
+            >
+              <Phone size={18} /> (604) 618-2449
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    kind: "designed", canvas: "flow", reveal: "fade", textFx: "chars",
+    content: (
+      <div className="relative h-full">
+        <ol className="pointer-events-none absolute right-[max(1.5rem,7vw)] top-1/2 hidden -translate-y-1/2 space-y-3 xl:block" aria-label="How we work">
+          {howWeWork.map((s) => (
+            <li key={s.step} data-hero-in className="flex items-center gap-4 rounded border border-white/10 bg-white/[0.04] px-5 py-3 backdrop-blur-sm">
+              <span className="text-sm font-bold tabular-nums text-[hsl(152,70%,52%)]">{s.step}</span>
+              <span className="text-sm font-semibold uppercase tracking-wider text-white/85">{s.label}</span>
+            </li>
+          ))}
+        </ol>
+      <HeroCopy
+        main
+        eyebrow="Vancouver's Trusted Construction Partner"
+        title={<>Comprehensive Development and <span className="text-[hsl(152,70%,52%)]">Design-Build</span> Construction Management</>}
+        body="From retail hubs to office complexes, we provide integrated Design-Build services that prioritize functionality, cost-control, and rapid delivery."
+      />
+      </div>
+    ),
+  },
+  {
+    kind: "photo", src: heroResidential, alt: "Modern custom residence at dusk built by K. Chen Construction", reveal: "shutters", textFx: "blur",
+    content: (
+      <HeroCopy
+        eyebrow="Design & Build · Custom Homes"
+        title="One team from drawings to keys."
+        body="Architecture, engineering and construction under one contract — fewer delays, lower costs and a single point of accountability."
+        secondary={{ label: "Our Services", to: "/services" }}
+      />
+    ),
+  },
+  {
+    kind: "photo", src: heroMultifamily, alt: "Multi-family residential building in Vancouver", reveal: "circle", textFx: "lines",
+    content: (
+      <HeroCopy
+        eyebrow="Proven Oversight"
+        title="$80M+ in budgets managed."
+        body="Led by Kevin Chen, P.Eng, GSC — pre-construction planning, transparent bidding and on-site supervision on every project."
+        primary="Start Your Project Today"
+        secondary={{ label: "View Projects", to: "/projects" }}
+      />
+    ),
+  },
+  {
+    kind: "photo", src: heroCommercial, alt: "Commercial restaurant interior completed by K. Chen Construction", reveal: "diagonal", textFx: "words",
+    content: (
+      <HeroCopy
+        eyebrow="Commercial · Retail · Office"
+        title="Planning a build this year? Talk to us first."
+        body="Permits, budgets and trades are easier to get right before you break ground. Book a free consultation with our team."
+      />
+    ),
+  },
+];
+
+const HeroSlider = () => (
+  <HeroStage
+    slides={HERO_SLIDES}
+    className={`bg-kchen-funnel-dark ${HERO_H}`}
+    overlay="linear-gradient(90deg, hsla(220,8%,8%,.88) 0%, hsla(220,8%,8%,.7) 45%, hsla(220,8%,8%,.3) 100%)"
+    designedBg="radial-gradient(110% 90% at 85% 50%, hsl(152,60%,14%) 0%, hsl(220,8%,12%) 55%, hsl(220,8%,8%) 100%)"
+    canvasColor="hsl(152,80%,45%)"
+    accent="hsl(152,100%,40%)"
+    intervalMs={7000}
+  />
+);
+
 const Index = () => {
   return (
     <>
@@ -73,35 +185,7 @@ const Index = () => {
       {/* ═══════════════════════════════════════════════════
           1. HOOK — Full-screen hero with dominant CTA
       ═══════════════════════════════════════════════════ */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        <img
-          src={heroCommercial}
-          alt="Commercial development by KChen Construction"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(220,8%,8%,0.85)] via-[hsl(220,8%,8%,0.7)] to-[hsl(220,8%,8%,0.4)]" />
-        <div className="relative z-10 section-padding w-full max-w-3xl py-20">
-          <p className="text-kchen-cta text-sm font-bold uppercase tracking-[0.3em] mb-4">
-            Vancouver's Trusted Construction Partner
-          </p>
-          <h1 className="text-[hsl(0,0%,100%)] text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
-            Comprehensive Development and Design-Build Construction Management
-          </h1>
-          <p className="text-[hsl(0,0%,80%)] text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
-            From retail hubs to office complexes, we provide integrated Design-Build services that prioritize functionality, cost-control, and rapid delivery.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <CTAButton text="Get a Free Consultation" large />
-            <a
-              href="tel:6046182449"
-              className="inline-flex items-center gap-2 border-2 border-[hsl(0,0%,100%,0.4)] text-[hsl(0,0%,100%)] px-8 py-5 rounded font-bold text-lg uppercase tracking-wider hover:border-[hsl(0,0%,100%)] transition-colors"
-            >
-              <Phone size={20} />
-              (604) 618-2449
-            </a>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* ═══════════════════════════════════════════════════
           2. PROBLEM — Pain point identification
