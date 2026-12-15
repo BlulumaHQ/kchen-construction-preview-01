@@ -65,7 +65,7 @@ const CTAButton = ({ text = "Start Your Project Today", large = false }: { text?
 
 /* ─── Hero (Hero工廠 H01 Flow Field) ─── */
 // sticky 90px header sits above the hero
-const HERO_H = "h-[max(480px,min(560px,calc(100svh-210px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-204px)))]";
+const HERO_H = "h-[max(440px,min(560px,calc(100svh-211px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-155px)))]";
 
 const HeroCopy = ({ eyebrow, title, body, main = false, primary = "Get a Free Consultation", secondary }: {
   eyebrow: string;
@@ -77,11 +77,11 @@ const HeroCopy = ({ eyebrow, title, body, main = false, primary = "Get a Free Co
 }) => {
   const H = main ? "h1" : "h2";
   return (
-    <div className="section-padding flex h-full w-full flex-col justify-center pb-10">
+    <div className="section-padding flex h-full w-full flex-col justify-center pb-16">
       <div className="max-w-[680px]">
         <p data-hero-in className="mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-[hsl(152,70%,52%)]">{eyebrow}</p>
-        <H data-hero-title className="mb-6 text-[clamp(32px,4.6vw,62px)] font-bold leading-[1.08] text-white text-balance">{title}</H>
-        <p data-hero-in className="mb-8 max-w-xl text-base md:text-lg leading-relaxed text-[hsl(0,0%,82%)]">{body}</p>
+        <H data-hero-title className="mb-6 text-[clamp(32px,min(4.6vw,6.4svh),62px)] font-bold leading-[1.08] text-white text-balance">{title}</H>
+        <p data-hero-in className="mb-8 max-w-xl text-base md:text-lg leading-relaxed text-[hsl(0,0%,82%)] [@media(max-width:639px)_and_(max-height:720px)]:hidden">{body}</p>
         <div data-hero-in className="flex flex-wrap gap-3">
           <CTAButton text={primary} />
           {secondary ? (
